@@ -9,7 +9,7 @@ A single static page: `index.html`, with images in `img/` and `gallery/`. No bui
 4. Every push redeploys in about a minute.
 
 ## Common edits
-- **Livestream:** set `LIVESTREAM_URL` near the bottom of `index.html`.
+- **Livestream:** in `index.html`, find `STREAMS` near the top of the script. For the burial, paste the YouTube video id (the part after `/live/`) between the quotes on the line `{ title: "Burial", ... id: "" }`. Commit and push.
 - **Programme and hymns:** the `#programme` section.
 - **Tributes:** the `#tributes` section, one `.tribute` block each.
 - **Captions:** edit `gallery/gallery.json`.

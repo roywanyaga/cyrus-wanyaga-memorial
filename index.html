@@ -62,8 +62,14 @@ h3{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--purp
 .event a{margin-top:12px;font-size:14px;font-weight:600;text-decoration:none}
 .event.past{opacity:.55}
 .event.next{border:2px solid var(--purple)}
-.live{margin-top:22px;background:var(--deep);color:#fff;border-radius:14px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.live{margin-top:22px;background:var(--deep);color:#fff;border-radius:14px;padding:20px 22px}
+.live .stream+.stream{margin-top:24px;padding-top:22px;border-top:1px solid rgba(225,215,239,.25)}
+.live h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 2px;color:#fff}
+.live .when{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lav);margin:0 0 12px}
 .live p{margin:0}
+.live .player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.live .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.live .btn{margin-top:14px}
 /* eulogy */
 .eulogy{max-width:720px}
 .eulogy p{margin:0 0 16px}
@@ -193,10 +199,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
     <a href="https://maps.google.com/maps/search/Kwa%20Washiru%20wa%20Njau/@-0.22222369,36.18459379,17z?hl=en" target="_blank" rel="noopener">Open in Google Maps</a>
    </div>
   </div>
-  <div class="live" id="live">
-   <p><b>Watch the burial live.</b> The livestream link will be posted here on Friday morning.</p>
-   <a class="btn alt" id="live-btn" href="#" style="display:none" target="_blank" rel="noopener">Watch live</a>
-  </div>
+  <div class="live" id="live"></div>
  </div>
 </section>
 
@@ -385,10 +388,24 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
 </div>
 
 <script>
-// Livestream: paste the link here on Friday and redeploy
-const LIVESTREAM_URL = "";
-if (LIVESTREAM_URL) { const b=document.getElementById('live-btn'); b.href=LIVESTREAM_URL; b.style.display='inline-block';
-  document.querySelector('#live p').innerHTML='<b>Watch the burial live.</b> Friday 18 Dec from 10:00am.'; }
+// Livestreams. To add a link, paste the YouTube video id (the part after /live/ or v=) into `id`.
+const STREAMS = [
+  { title: "Memorial service", when: "Wed 16 Dec", id: "kEXKpZLZrX0" },
+  { title: "Burial", when: "Fri 18 Dec", id: "" }
+];
+(function(){ const box=document.getElementById('live');
+  STREAMS.forEach(st=>{ const d=document.createElement('div'); d.className='stream';
+    const h=document.createElement('h4'); h.textContent=st.title+' livestream'; d.appendChild(h);
+    const w=document.createElement('p'); w.className='when'; w.textContent=st.when; d.appendChild(w);
+    if (st.id) { const id=encodeURIComponent(st.id);
+      const pl=document.createElement('div'); pl.className='player';
+      pl.innerHTML='<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+id+'" title="'+st.title+' livestream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      d.appendChild(pl);
+      const a=document.createElement('a'); a.className='btn alt'; a.target='_blank'; a.rel='noopener';
+      a.href='https://www.youtube.com/live/'+id; a.textContent='Watch on YouTube'; d.appendChild(a);
+    } else { const p=document.createElement('p'); p.textContent='The livestream link will be posted here on the morning of the service.'; d.appendChild(p); }
+    box.appendChild(d); });
+})();
 
 // Mark past and next events
 (function(){ const today=new Date(); today.setHours(0,0,0,0); let next=false;
