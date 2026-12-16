@@ -1,0 +1,25 @@
+name: Sync gallery from Google Drive
+on:
+  workflow_dispatch:        # run by hand from the Actions tab
+  schedule:
+    - cron: "*/30 * * * *"  # every 30 minutes
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow google-api-python-client google-auth
+      - run: python scripts/sync_drive.py
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_FOLDER_ID: ${{ vars.DRIVE_FOLDER_ID }}
+      - name: Commit new photos
+        run: |
+          git config user.name "gallery-bot"
+          git config user.email "gallery-bot@users.noreply.github.com"
+          git add gallery
+          git diff --cached --quiet || (git commit -m "Add photos from Drive" && git push)
