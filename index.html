@@ -62,14 +62,19 @@ h3{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--purp
 .event a{margin-top:12px;font-size:14px;font-weight:600;text-decoration:none}
 .event.past{opacity:.55}
 .event.next{border:2px solid var(--purple)}
-.live{margin-top:22px;background:var(--deep);color:#fff;border-radius:14px;padding:20px 22px}
-.live .stream+.stream{margin-top:24px;padding-top:22px;border-top:1px solid rgba(225,215,239,.25)}
-.live h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 2px;color:#fff}
-.live .when{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--lav);margin:0 0 12px}
+details.done{align-self:start;background:#f4f2f7;border-color:#e0dbe9;color:#6b6578}
+details.done>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;position:relative;padding-right:28px}
+details.done>summary::-webkit-details-marker{display:none}
+details.done>summary::after{content:"+";position:absolute;right:0;top:0;font-size:22px;line-height:1;color:var(--purple)}
+details.done[open]>summary::after{content:"\2212"}
+details.done .st{font-family:var(--serif);font-size:22px;color:#6b6578}
+details.done[open] .st{color:var(--deep)}
+details.done[open]{background:#fff;color:inherit}
+details.done .vid{margin-top:14px}
+details.done .vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.rec{margin-top:16px}
+.live{margin-top:22px;background:var(--deep);color:#fff;border-radius:14px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .live p{margin:0}
-.live .player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
-.live .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.live .btn{margin-top:14px}
 /* eulogy */
 .eulogy{max-width:720px}
 .eulogy p{margin:0 0 16px}
@@ -192,14 +197,21 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
     <a href="https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Teaching+Referral+and+Research+Hospital" target="_blank" rel="noopener">Open in Google Maps</a>
    </div>
    <div class="event" data-date="2026-12-18">
-    <div class="when">Fri 18 Dec, from 11:00am</div>
+    <div class="when">Fri 18 Dec, from 10:00am</div>
     <div class="what">Burial service</div>
-    <div class="where">Kwa Washiru wa Njau, Kabatini, Nakuru. The cortege leaves KUTRRH at 6:00am.</div>
+    <div class="where">Kwa Washiru wa Njau, Kabatini, Nakuru. The body is collected from KUTRRH at 4:00am, with no viewing or prayers there, and goes straight to Nakuru.</div>
     <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=-0.22222369,36.18459379&z=15&output=embed" title="Map"></iframe>
     <a href="https://maps.google.com/maps/search/Kwa%20Washiru%20wa%20Njau/@-0.22222369,36.18459379,17z?hl=en" target="_blank" rel="noopener">Open in Google Maps</a>
    </div>
   </div>
-  <div class="live" id="live"></div>
+  <div class="live" id="live">
+   <p><b>Watch the burial live.</b> The livestream link will be posted here on Friday morning.</p>
+   <a class="btn alt" id="live-btn" href="#" style="display:none" target="_blank" rel="noopener">Watch live</a>
+  </div>
+  <details class="card done rec" id="rec"><summary><span class="st">Memorial service recording</span><span class="meta">Wed 16 Dec. Tap to watch.</span></summary>
+   <div class="vid"></div>
+   <p class="meta"><a href="https://www.youtube.com/watch?v=kEXKpZLZrX0" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </details>
  </div>
 </section>
 
@@ -208,7 +220,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
   <h2>Programme</h2>
   <p class="sub">Order of service for the memorial and the burial.</p>
   <div class="cols">
-   <div class="card"><h4>Memorial service</h4><div class="meta">Wed 16 Dec, from 2:00pm, Chrisco Central Church, Woodley</div>
+   <details class="card done"><summary><span class="st">Memorial service</span><span class="meta">Wed 16 Dec, 2:00pm, Chrisco Central Church, Woodley. Held. Tap to view the programme.</span></summary>
     <p class="meta">Masters of ceremonies: Pres. Kimondo, Pres. Ndirangu and Eld. Joseph</p>
     <table class="prog">
      <tr><td>2:00pm</td><td>Arrival and seating of guests<span>Ushers and protocol team</span></td></tr>
@@ -227,14 +239,14 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
      <tr><td></td><td>Benediction<span>Pres. Mugala</span></td></tr>
     </table>
     <p class="scripture-sm">"I have fought a good fight, I have finished my course, I have kept the faith." 2 Timothy 4:7</p>
-   </div>
+   </details>
    <div class="card"><h4>Burial service</h4><div class="meta">Fri 18 Dec, Kabatini, Nakuru</div>
     <table class="prog">
-     <tr><td>6:00am</td><td>Body leaves KUTRRH Funeral Home for Nakuru</td></tr>
-     <tr><td>11:00am</td><td>Opening prayer<span>Presiding minister</span></td></tr>
-     <tr><td>11:05am</td><td>Praise and worship<span>Praise and worship team</span></td></tr>
-     <tr><td>11:05am</td><td>Tributes<span>See the order below</span></td></tr>
-     <tr><td></td><td>Reading of the eulogy<span>Family representative</span></td></tr>
+     <tr><td>4:00am</td><td>Body collected from KUTRRH Funeral Home<span>No viewing or prayers. The cortege goes straight to Nakuru.</span></td></tr>
+     <tr><td>10:00am</td><td>Opening prayer<span>Presiding minister</span></td></tr>
+     <tr><td>10:05am</td><td>Praise and worship<span>Praise and worship team</span></td></tr>
+     <tr><td>10:15am</td><td>Tributes<span>See the order below</span></td></tr>
+     <tr><td></td><td>Reading of the eulogy<span>Valentine Wachira Karuru</span></td></tr>
      <tr><td></td><td>Main sermon, word of comfort<span>Pres. Kimondo</span></td></tr>
      <tr><td></td><td>Prayer for the family<span>Pres. Mugala</span></td></tr>
      <tr><td></td><td>Procession to the graveside<span>Clergy, pallbearers and congregation</span></td></tr>
@@ -250,9 +262,10 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
   <h3>Order of tributes</h3>
   <p class="meta" style="margin-top:0">Representatives are kindly asked to keep tributes brief and within the time given.</p>
   <div class="cols tribs">
-   <div class="card"><h5>Family</h5><ol><li>Spouse</li><li>Children</li><li>Grandchildren</li><li>Great-grandchildren <em>(Friday only)</em></li><li>Family friend, Mr. Ngahu <em>(Friday only)</em></li></ol></div>
+   <div class="card"><h5>Family</h5><ol><li>Wife, Pastor Mary Wanyaga</li><li>Sons, Joseph Kariuki</li><li>Daughters, Lucy Wangechi and Jane Wanjiru</li><li>Grandchildren, Kennedy Keriko</li><li>Great-grandchildren, Kwame Mungai Keriko <em>(Friday only)</em></li><li>Family friend, Mr. Ngahu <em>(Friday only)</em></li></ol></div>
    <div class="card"><h5>Friends and fellowship</h5><ol><li>KPPM Pastors Fellowship</li><li>The Blessed Ten</li><li>Waithaka Foundation</li><li>Jada (neighbours of the church)</li><li>Bishop Gachara</li></ol></div>
    <div class="card"><h5>Neighbours</h5><ol><li>Neighbours, BTL</li><li>Neighbours, Komarock</li></ol></div>
+   <div class="card"><h5>NCBA Bank</h5><ol><li>Christina Gichohi, NCBA Bank representative</li></ol></div>
    <div class="card"><h5>Church leadership</h5><ol><li>Chrisco Komarock</li><li>Chrisco District 2</li><li>Chrisco National</li></ol></div>
   </div>
  </div>
@@ -320,7 +333,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
   <h2>Tributes</h2>
   <p class="sub">Words of love from his family and church.</p>
   <div id="tribute-list">
-<article class="tribute"><div class="from">From his wife, Mary Wangari</div><h4>My husband, my friend, my mentor</h4><p>God is good. I do not know what to say, but I thank God. I say thank you, Jesus, because He gave me the grace to serve my husband, my dad, my friend and my mentor. So I have nothing to complain about. I say amen.</p><p>He mentored me and he loved me. He stood with me. He cried with me, he laughed with me, and he held me up. So I do not complain. I say, may he rest in peace.</p><p>I will live according to what he taught me. He left me the gift of grace, the gift of love, the gift of patience and the gift to keep pursuing. I will follow what he left me, because he passed on to me the fire to carry the Gospel forward.</p><p>I loved him and he loved me. So I have nothing to complain about. Rest in peace. Celebrate, because I hear that there, it is a celebration. Celebrate with the Lord Jesus, and if the Lord wills, we will meet again.</p><p>I love you, Jesus, for the work You gave me, to serve my husband. May God be given all the glory. Amen.</p></article>
+<article class="tribute"><div class="from">From his wife, Pastor Mary Wanyaga</div><h4>My husband, my friend, my mentor</h4><p>God is good. I do not know what to say, but I thank God. I say thank you, Jesus, because He gave me the grace to serve my husband, my dad, my friend and my mentor. So I have nothing to complain about. I say amen.</p><p>He mentored me and he loved me. He stood with me. He cried with me, he laughed with me, and he held me up. So I do not complain. I say, may he rest in peace.</p><p>I will live according to what he taught me. He left me the gift of grace, the gift of love, the gift of patience and the gift to keep pursuing. I will follow what he left me, because he passed on to me the fire to carry the Gospel forward.</p><p>I loved him and he loved me. So I have nothing to complain about. Rest in peace. Celebrate, because I hear that there, it is a celebration. Celebrate with the Lord Jesus, and if the Lord wills, we will meet again.</p><p>I love you, Jesus, for the work You gave me, to serve my husband. May God be given all the glory. Amen.</p></article>
 <article class="tribute"><div class="from">From his son, Peter Wachira</div><h4>Tribute to my Dad, Pastor Cyrus Wanyaga Karuru</h4><p>Dad, it is hard to put into words what you meant to us. To many, you were known as Pastor Wanyaga—a deeply prayerful, God-fearing man who genuinely loved people. To us, your children, you were our provider, our disciplinarian, and our hero.</p><p>Growing up, you made sure we felt deeply loved, especially during the holidays. Every Christmas, you dressed us in our finest new clothes—I still smile remembering us boys in our pinstriped suits and red-and-black ties, looking sharp like KANU officials! You would take us to Uhuru Park for our annual family photo session before heading to Ongata Rongai to visit your best friend, Dr. Mutungi, for nyama choma. Even on ordinary nights when you came home late, you never forgot us; you would wake all of us up just to share the nyama choma you had specially spared for your children.</p><p>You loved us fiercely, yet you never spared the rod. You were uncompromising about our education and discipline. None of us will ever forget how you would call us at random just to make us recite our multiplication tables from 1 to 12 on the spot! At the time, it kept us on our toes, but today, we thank you for instilling in us the value of hard work, focus, and excellence.</p><p>Dad, you fought a good fight, you finished the race, and you kept the faith. Thank you for the prayers, the laughter, the discipline, and the unforgettable memories. Rest well in the arms of the Lord until we meet again.</p></article>
 <article class="tribute"><div class="from">From his son, Joseph Kariuki</div><h4>My tribute to Dad</h4><p class="tsub">Life growing up</p>
 <p>One thing I got from Dad was discipline.</p>
@@ -388,24 +401,12 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
 </div>
 
 <script>
-// Livestreams. To add a link, paste the YouTube video id (the part after /live/ or v=) into `id`.
-const STREAMS = [
-  { title: "Memorial service", when: "Wed 16 Dec", id: "kEXKpZLZrX0" },
-  { title: "Burial", when: "Fri 18 Dec", id: "" }
-];
-(function(){ const box=document.getElementById('live');
-  STREAMS.forEach(st=>{ const d=document.createElement('div'); d.className='stream';
-    const h=document.createElement('h4'); h.textContent=st.title+' livestream'; d.appendChild(h);
-    const w=document.createElement('p'); w.className='when'; w.textContent=st.when; d.appendChild(w);
-    if (st.id) { const id=encodeURIComponent(st.id);
-      const pl=document.createElement('div'); pl.className='player';
-      pl.innerHTML='<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/'+id+'" title="'+st.title+' livestream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-      d.appendChild(pl);
-      const a=document.createElement('a'); a.className='btn alt'; a.target='_blank'; a.rel='noopener';
-      a.href='https://www.youtube.com/live/'+id; a.textContent='Watch on YouTube'; d.appendChild(a);
-    } else { const p=document.createElement('p'); p.textContent='The livestream link will be posted here on the morning of the service.'; d.appendChild(p); }
-    box.appendChild(d); });
-})();
+// Livestream: paste the link here on Friday and redeploy
+const LIVESTREAM_URL = "";
+if (LIVESTREAM_URL) { const b=document.getElementById('live-btn'); b.href=LIVESTREAM_URL; b.style.display='inline-block';
+  document.querySelector('#live p').innerHTML='<b>Watch the burial live.</b> Friday 18 Dec from 10:00am.'; }
+
+document.getElementById('rec').addEventListener('toggle',function(){ if(this.open){ const v=this.querySelector('.vid'); if(!v.firstChild) v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/kEXKpZLZrX0" title="Memorial service recording" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'; } });
 
 // Mark past and next events
 (function(){ const today=new Date(); today.setHours(0,0,0,0); let next=false;
