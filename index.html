@@ -61,7 +61,11 @@ h3{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--purp
 .event .where{color:var(--muted);font-size:15px;flex:1}
 .event a{margin-top:12px;font-size:14px;font-weight:600;text-decoration:none}
 .event.past{opacity:.55}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.quick .what{font-size:26px}
+.quick .copy{background:var(--purple);color:#fff;padding:12px 20px}
 .event.next{border:2px solid var(--purple)}
+@media(min-width:760px){.events{grid-template-columns:1.3fr 1fr}.events .event.next{grid-row:span 3}}
 details.done{align-self:start;background:#f4f2f7;border-color:#e0dbe9;color:#6b6578}
 details.done>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;position:relative;padding-right:28px}
 details.done>summary::-webkit-details-marker{display:none}
@@ -73,6 +77,11 @@ details.done[open]{background:#fff;color:inherit}
 details.done .vid{margin-top:14px}
 details.done .vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
 .rec{margin-top:16px}
+.route{margin-top:26px;background:#fff;border:1px solid #e4dcf1;border-radius:14px;padding:22px}
+.route h3{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:0;text-transform:none;color:var(--deep)}
+.route ol{padding-left:22px;margin:14px 0}
+.route li{margin:10px 0;line-height:1.5}
+.route li.key{background:#f8f0d8;border-radius:10px;padding:10px 12px;margin-left:-12px;list-style-position:inside}
 .live{margin-top:22px;background:var(--deep);color:#fff;border-radius:14px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .live p{margin:0}
 /* eulogy */
@@ -148,7 +157,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
 <body>
 
 <nav><div class="wrap">
- <a href="#top">Home</a><a href="#events">Events</a><a href="#programme">Programme</a><a href="#eulogy">Eulogy</a><a href="#tributes">Tributes</a><a href="#gallery">Gallery</a><a href="#support">Contributions</a>
+ <a href="#top">Home</a><a href="#route">Route</a><a href="#events">Events</a><a href="#programme">Programme</a><a href="#eulogy">Eulogy</a><a href="#tributes">Tributes</a><a href="#gallery">Gallery</a><a href="#support">Contributions</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -165,37 +174,51 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
    <div class="btns">
     <a class="btn" href="#events">Service and burial details</a>
     <a class="btn alt" href="#support">Send contributions</a>
+    <a class="btn alt" href="https://chat.whatsapp.com/LBkhaOygN4xBPOSxg98SaW" target="_blank" rel="noopener">Join WhatsApp group</a>
    </div>
   </div>
   <div class="hero-img"><img src="img/hero.jpg" alt="Pastor Cyrus Wanyaga Karuru"></div>
  </div>
 </header>
 
+<section id="quick" style="padding:36px 0 0">
+ <div class="wrap">
+  <div class="quick">
+   <div class="event next">
+    <div class="when">Family updates</div>
+    <div class="what">Join the WhatsApp group</div>
+    <div class="where">Get the latest on the service, the route and any changes. Tap the button to join.</div>
+    <a class="btn" href="https://chat.whatsapp.com/LBkhaOygN4xBPOSxg98SaW" target="_blank" rel="noopener" style="color:#fff;margin-top:14px;align-self:flex-start">Join on WhatsApp</a>
+   </div>
+   <div class="event next">
+    <div class="when">Send contributions</div>
+    <div class="what">M-Pesa 0720 108 886</div>
+    <div class="where">Margaret Munge (Treasurer). Please include your name and your church or group.</div>
+    <button class="copy" id="copy2" style="margin-top:14px;align-self:flex-start">Copy number</button>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="events">
  <div class="wrap">
   <h2>Events</h2>
   <p class="sub">Join us as we celebrate his life and lay him to rest.</p>
+  <div class="route" id="route" style="margin-top:8px;margin-bottom:26px">
+   <h3>Route to the burial, Friday 18 Dec</h3>
+   <p class="meta" style="margin-top:0">The body is collected at KUTRRH at 4:00am and we travel together to Nakuru. Please keep with the convoy and use the two meeting points.</p>
+   <ol>
+    <li><b>KUTRRH Funeral Home, 4:00am.</b> Body collected. No viewing or prayers. <a href="https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Teaching+Referral+and+Research+Hospital" target="_blank" rel="noopener">Pin</a></li>
+    <li><b>Ruaka to Limuru road to Nakuru.</b></li>
+    <li class="key"><b>Meeting point 1: the first Shell station after joining the Nakuru dual carriageway (Nakel Oil, Shell).</b> It is just after Miale Hotel. Everyone gathers here. <a href="https://maps.google.com/maps?cid=1442269335165814525" target="_blank" rel="noopener">Shell pin</a> <a href="https://maps.google.com/maps?cid=3488645831255376737" target="_blank" rel="noopener">Miale Hotel pin</a></li>
+    <li><b>Lanet junction.</b> Head towards Dondori.</li>
+    <li class="key"><b>Meeting point 2: Karai exit on the left, opposite the Betty Mavity Roberts Education Centre.</b> This joins the Wanyororo main road. We wait for each other here. <a href="https://maps.google.com/maps?cid=7598128892298708216" target="_blank" rel="noopener">Karai pin</a></li>
+    <li><b>Follow the road markings</b> and exit to the right towards Kwa Washiru wa Njau farm.</li>
+    <li><b>Burial, from 10:00am.</b> Kwa Washiru wa Njau, Kabatini. <a href="https://maps.google.com/maps/search/Kwa%20Washiru%20wa%20Njau/@-0.22222369,36.18459379,17z?hl=en" target="_blank" rel="noopener">Pin</a></li>
+   </ol>
+   <p><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Kenyatta+University+Teaching+Referral+and+Research+Hospital&waypoints=-0.3223598,36.1506491|-0.2668102,36.1877487&destination=-0.22222369,36.18459379&travelmode=driving" target="_blank" rel="noopener">Open the full route in Google Maps</a> <a class="btn alt" href="img/route-to-the-burial.jpg" target="_blank" rel="noopener">View route image</a></p>
+  </div>
   <div class="events">
-   <div class="event" data-date="2026-12-15">
-    <div class="when">Sun 13 to Tue 15 Dec, 5:30pm</div>
-    <div class="what">Evening prayers</div>
-    <div class="where">His home, BTL Estate, Ruiru (near OJ)</div>
-    <a href="https://maps.app.goo.gl/hnvmL51XghjKtxmb8" target="_blank" rel="noopener">Open in Google Maps</a>
-   </div>
-   <div class="event" data-date="2026-12-16">
-    <div class="when">Wed 16 Dec, from 2:00pm</div>
-    <div class="what">Memorial service</div>
-    <div class="where">Chrisco Central Church, Woodley, Nairobi</div>
-    <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=Chrisco+Central+Church+Woodley+Nairobi&z=15&output=embed" title="Map"></iframe>
-    <a href="https://maps.google.com/maps?cid=8182265440553501468" target="_blank" rel="noopener">Open in Google Maps</a>
-   </div>
-   <div class="event" data-date="2026-12-17">
-    <div class="when">Thu 17 Dec, 10:00 to 11:00am</div>
-    <div class="what">Viewing of the body</div>
-    <div class="where">Kenyatta Memorial Funeral Home, KUTRRH</div>
-    <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=Kenyatta+University+Teaching+Referral+and+Research+Hospital&z=15&output=embed" title="Map"></iframe>
-    <a href="https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Teaching+Referral+and+Research+Hospital" target="_blank" rel="noopener">Open in Google Maps</a>
-   </div>
    <div class="event" data-date="2026-12-18">
     <div class="when">Fri 18 Dec, from 10:00am</div>
     <div class="what">Burial service</div>
@@ -203,6 +226,20 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
     <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=-0.22222369,36.18459379&z=15&output=embed" title="Map"></iframe>
     <a href="https://maps.google.com/maps/search/Kwa%20Washiru%20wa%20Njau/@-0.22222369,36.18459379,17z?hl=en" target="_blank" rel="noopener">Open in Google Maps</a>
    </div>
+   <details class="event done" data-date="2026-12-15"><summary><span class="st">Evening prayers</span><span class="meta">Sun 13 to Tue 15 Dec, 5:30pm. Held. Tap to view the location.</span></summary>
+<div class="where">His home, BTL Estate, Ruiru (near OJ)</div>
+    <a href="https://maps.app.goo.gl/hnvmL51XghjKtxmb8" target="_blank" rel="noopener">Open in Google Maps</a>
+   </details>
+   <details class="event done" data-date="2026-12-16"><summary><span class="st">Memorial service</span><span class="meta">Wed 16 Dec, from 2:00pm. Held. Tap to view the location.</span></summary>
+<div class="where">Chrisco Central Church, Woodley, Nairobi</div>
+    <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=Chrisco+Central+Church+Woodley+Nairobi&z=15&output=embed" title="Map"></iframe>
+    <a href="https://maps.google.com/maps?cid=8182265440553501468" target="_blank" rel="noopener">Open in Google Maps</a>
+   </details>
+   <details class="event done" data-date="2026-12-17"><summary><span class="st">Viewing of the body</span><span class="meta">Thu 17 Dec, 10:00 to 11:00am. Held. Tap to view the location.</span></summary>
+    <div class="where" style="margin-top:12px">Kenyatta Memorial Funeral Home, KUTRRH</div>
+    <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=Kenyatta+University+Teaching+Referral+and+Research+Hospital&z=15&output=embed" title="Map"></iframe>
+    <a href="https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Teaching+Referral+and+Research+Hospital" target="_blank" rel="noopener">Open in Google Maps</a>
+   </details>
   </div>
   <div class="live" id="live">
    <p><b>Watch the burial live.</b> The livestream link will be posted here on Friday morning.</p>
@@ -262,7 +299,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
   <h3>Order of tributes</h3>
   <p class="meta" style="margin-top:0">Representatives are kindly asked to keep tributes brief and within the time given.</p>
   <div class="cols tribs">
-   <div class="card"><h5>Family</h5><ol><li>Wife, Pastor Mary Wanyaga</li><li>Sons, Joseph Kariuki</li><li>Daughters, Lucy Wangechi and Jane Wanjiru</li><li>Grandchildren, Kennedy Keriko</li><li>Great-grandchildren, Kwame Mungai Keriko <em>(Friday only)</em></li><li>Family friend, Mr. Ngahu <em>(Friday only)</em></li></ol></div>
+   <div class="card"><h5>Family</h5><p class="meta" style="margin:2px 0 0"><b>Family representative: Mr. Ngahu</b>, coordinating the family tributes</p><ol><li>Wife, Pastor Mary Wanyaga</li><li>Sons, Joseph Kariuki</li><li>Daughters, Lucy Wangechi and Jane Wanjiru</li><li>Grandchildren, Kennedy Keriko</li><li>Great-grandchildren, Kwame Mungai Keriko</li></ol></div>
    <div class="card"><h5>Friends and fellowship</h5><ol><li>KPPM Pastors Fellowship</li><li>The Blessed Ten</li><li>Waithaka Foundation</li><li>Jada (neighbours of the church)</li><li>Bishop Gachara</li></ol></div>
    <div class="card"><h5>Neighbours</h5><ol><li>Neighbours, BTL</li><li>Neighbours, Komarock</li></ol></div>
    <div class="card"><h5>NCBA Bank</h5><ol><li>Christina Gichohi, NCBA Bank representative</li></ol></div>
@@ -352,7 +389,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
 <p>God bless you.</p></article>
 <article class="tribute"><div class="from">From his son, Joshua Karuru</div><h4>My Pastor, my Dad… rest in peace</h4><p>I honestly don't know how to put this pain into words. It is hard to write this, harder to believe that you are gone, and even harder to accept that I will no longer see you, hear your voice or experience your presence among us.</p><p>How do you say goodbye to a father, a spiritual father, a mentor and someone whose love, guidance and presence have meant so much?</p><p>Thank you for loving me, praying for me, guiding us and standing with me. Thank you for the sacrifices, the lessons, the wisdom and the countless moments you gave me. There is so much I wish I could still tell you and so many conversations I wish we could have.</p><p>Your departure has left a space that words cannot fill but your teachings, your faith, your love and the legacy you leave behind will forever live in us.</p><p>You were more than a title; you were a blessing to my life.</p><p><b>Rest well, Dad.</b></p></article>
 <article class="tribute"><div class="from">From his grandchildren</div><h4>To our Guka</h4><p>Guka, you were the head of our family and the one we all looked up to. You never let a visit pass without reminding us about God. You preached to us, prayed over us and urged each one of us to hold on to our faith.</p><p>You prayed for us by name, every single day. Many of us have walked through hard seasons knowing that Guka was praying for us, and that gave us strength.</p><p>You were someone we could always count on. You corrected us when we went wrong and guided us back to the right path, always with love. Your own life showed us what it means to work hard, to be honest and to serve God.</p><p>You often told us that you would live to see your great-grandchildren. God honoured that word. You held them in your arms and prayed for them too.</p><p>I, Roy, will always remember a dream you used to tell us about. In it, a lion attacked me, and you found strength from above to strike it down and drive it away. To you it was a picture of what God would do for your family. Through your faith and prayers, God would protect us from every attack, trial and danger. We hold on to that promise today.</p><p>We loved you, Guka, and we know you loved us. Thank you for every prayer, every word of counsel and every lesson. Rest well until we meet again.</p></article>
-<article class="tribute"><div class="from">From his great-grandchildren (Friday)</div><h4>Tribute to Awa</h4><p>Hello everyone. My name is Kwame Mungai and I am 6 years old.</p><p>Awa was my great grandpa. He had many great grandchildren. We called him Awa.</p><p>I loved Awa because he was kind and he was a pastor.</p><p>Awa always prayed for us when we visited him.</p><p>Awa loved God very much. He told people about Jesus.</p><p>We are sad because we will not see Awa again here. But we know that he is with Jesus now, so we are happy for him.</p><p>Goodbye, Awa. We love you and will miss you.</p><p>Thank you.</p><p style="color:var(--muted);font-size:14px">Read by Kwame Mungai, aged 6</p></article>
+<article class="tribute"><div class="from">From his great-grandchildren</div><h4>Tribute to Awa</h4><p>Hello everyone. My name is Kwame Mungai and I am 6 years old.</p><p>Awa was my great grandpa. He had many great grandchildren. We called him Awa.</p><p>I loved Awa because he was kind and he was a pastor.</p><p>Awa always prayed for us when we visited him.</p><p>Awa loved God very much. He told people about Jesus.</p><p>We are sad because we will not see Awa again here. But we know that he is with Jesus now, so we are happy for him.</p><p>Goodbye, Awa. We love you and will miss you.</p><p>Thank you.</p><p style="color:var(--muted);font-size:14px">Read by Kwame Mungai, aged 6</p></article>
 <div class="tribute"><div class="from">From Chrisco Church Komarock</div><p class="pending">Coming soon.</p></div>
   </div>
  </div>
@@ -369,7 +406,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
 <section id="support" class="tint">
  <div class="wrap">
   <h2>Contributions</h2>
-  <p class="sub">Kindly send your contributions through our treasurer. All funds go through her.</p>
+  <p class="sub">Kindly send your contributions to our treasurer.</p>
   <div class="give">
    <div class="mpesa">
     <div class="lbl">M-Pesa</div>
@@ -410,9 +447,10 @@ document.getElementById('rec').addEventListener('toggle',function(){ if(this.ope
 
 // Mark past and next events
 (function(){ const today=new Date(); today.setHours(0,0,0,0); let next=false;
-  document.querySelectorAll('.event').forEach(e=>{ const d=new Date(e.dataset.date+'T23:59:59');
+  document.querySelectorAll('.event').forEach(e=>{ if(e.classList.contains('done')||e.closest('#quick')) return; const d=new Date(e.dataset.date+'T23:59:59');
     if(d<today) e.classList.add('past'); else if(!next){ e.classList.add('next'); next=true; } }); })();
 
+document.getElementById('copy2').onclick=function(){ try{ navigator.clipboard.writeText('0720108886'); this.textContent='Copied'; }catch(e){} };
 // Copy M-Pesa number
 document.getElementById('copy').onclick=function(){ try{ navigator.clipboard.writeText('0720108886'); this.textContent='Copied'; }catch(e){} };
 
