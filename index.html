@@ -82,6 +82,10 @@ details.done .vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10p
 .route ol{padding-left:22px;margin:14px 0}
 .route li{margin:10px 0;line-height:1.5}
 .route li.key{background:#f8f0d8;border-radius:10px;padding:10px 12px;margin-left:-12px;list-style-position:inside}
+.player{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;background:#000;max-width:860px}
+.player img,.player iframe{width:100%;height:100%;display:block;border:0;object-fit:cover}
+.player .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(75,46,131,.92);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.player .play::after{content:"";position:absolute;left:34px;top:24px;border-left:28px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent}
 .live{margin-top:22px;background:var(--deep);color:#fff;border-radius:14px;padding:20px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .live p{margin:0}
 /* eulogy */
@@ -204,19 +208,27 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
  <div class="wrap">
   <h2>Events</h2>
   <p class="sub">Join us as we celebrate his life and lay him to rest.</p>
+  <div class="live" id="live">
+   <p><b>Watch the burial live.</b> Friday 18 Dec from 10:00am.</p>
+   <div class="player" id="player" role="button" tabindex="0" aria-label="Play the burial livestream">
+    <img src="img/live-thumbnail.jpg" alt="Burial service livestream, Friday 18 December 2026" loading="eager">
+    <span class="play"></span>
+   </div>
+   <p style="margin:12px 0 0"><a class="btn alt" href="https://www.youtube.com/live/t0BHf7nWu9A" target="_blank" rel="noopener">Watch on YouTube</a></p>
+  </div>
   <div class="route" id="route" style="margin-top:8px;margin-bottom:26px">
    <h3>Route to the burial, Friday 18 Dec</h3>
    <p class="meta" style="margin-top:0">The body is collected at KUTRRH at 4:00am and we travel together to Nakuru. Please keep with the convoy and use the two meeting points.</p>
    <ol>
     <li><b>KUTRRH Funeral Home, 4:00am.</b> Body collected. No viewing or prayers. <a href="https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Teaching+Referral+and+Research+Hospital" target="_blank" rel="noopener">Pin</a></li>
     <li><b>Ruaka to Limuru road to Nakuru.</b></li>
-    <li class="key"><b>Meeting point 1, 9:30am: the first Shell station after joining the Nakuru dual carriageway (Nakel Oil, Shell).</b> It is just after Miale Hotel. Everyone gathers here. <a href="https://maps.google.com/maps?cid=1442269335165814525" target="_blank" rel="noopener">Shell pin</a> <a href="https://maps.google.com/maps?cid=3488645831255376737" target="_blank" rel="noopener">Miale Hotel pin</a></li>
+    <li class="key"><b>Meeting point 1, 9:30am: Rubis petrol station at Acacia View Mall, Nakuru.</b> It is slightly ahead of Miale Hotel. Everyone gathers here. <a href="https://maps.app.goo.gl/TQVMFifKuYCGdj1v9?g_st=aw" target="_blank" rel="noopener">Rubis pin</a></li>
     <li><b>Lanet junction.</b> Head towards Dondori.</li>
     <li class="key"><b>Meeting point 2: Karai exit on the left, opposite the Betty Mavity Roberts Education Centre.</b> This joins the Wanyororo main road. We wait for each other here. <a href="https://maps.google.com/maps?cid=7598128892298708216" target="_blank" rel="noopener">Karai pin</a></li>
     <li><b>Follow the road markings</b> and exit to the right towards Kwa Washiru wa Njau farm.</li>
     <li><b>Burial, from 10:00am.</b> Kwa Washiru wa Njau, Kabatini. <a href="https://maps.google.com/maps/search/Kwa%20Washiru%20wa%20Njau/@-0.22222369,36.18459379,17z?hl=en" target="_blank" rel="noopener">Pin</a></li>
    </ol>
-   <p><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Kenyatta+University+Teaching+Referral+and+Research+Hospital&waypoints=-0.3223598,36.1506491|-0.2668102,36.1877487&destination=-0.22222369,36.18459379&travelmode=driving" target="_blank" rel="noopener">Open the full route in Google Maps</a> <a class="btn alt" href="img/route-to-the-burial.jpg" target="_blank" rel="noopener">View route image</a></p>
+   <p><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Kenyatta+University+Teaching+Referral+and+Research+Hospital&waypoints=-0.3130866,36.1402838|-0.2668102,36.1877487&destination=-0.22222369,36.18459379&travelmode=driving" target="_blank" rel="noopener">Open the full route in Google Maps</a> <a class="btn alt" href="img/route-to-the-burial.jpg" target="_blank" rel="noopener">View route image</a></p>
   </div>
   <div class="events">
    <div class="event" data-date="2026-12-18">
@@ -240,10 +252,6 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
     <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=Kenyatta+University+Teaching+Referral+and+Research+Hospital&z=15&output=embed" title="Map"></iframe>
     <a href="https://www.google.com/maps/search/?api=1&query=Kenyatta+University+Teaching+Referral+and+Research+Hospital" target="_blank" rel="noopener">Open in Google Maps</a>
    </details>
-  </div>
-  <div class="live" id="live">
-   <p><b>Watch the burial live.</b> The livestream link will be posted here on Friday morning.</p>
-   <a class="btn alt" id="live-btn" href="#" style="display:none" target="_blank" rel="noopener">Watch live</a>
   </div>
   <details class="card done rec" id="rec"><summary><span class="st">Memorial service recording</span><span class="meta">Wed 16 Dec. Tap to watch.</span></summary>
    <div class="vid"></div>
@@ -387,7 +395,7 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
 <p>Just before his passing, I gave Dad his flowers. As a son, you look at what Dad did and just appreciate everything he stood for. I spoke of it earlier this week and I'm grateful for Dad.</p>
 <p>I will definitely miss him, but we'll see him in Heaven.</p>
 <p>God bless you.</p></article>
-<article class="tribute"><div class="from">From his son, Joshua Karuru</div><h4>My Pastor, my Dad… rest in peace</h4><p>I honestly don't know how to put this pain into words. It is hard to write this, harder to believe that you are gone, and even harder to accept that I will no longer see you, hear your voice or experience your presence among us.</p><p>How do you say goodbye to a father, a spiritual father, a mentor and someone whose love, guidance and presence have meant so much?</p><p>Thank you for loving me, praying for me, guiding us and standing with me. Thank you for the sacrifices, the lessons, the wisdom and the countless moments you gave me. There is so much I wish I could still tell you and so many conversations I wish we could have.</p><p>Your departure has left a space that words cannot fill but your teachings, your faith, your love and the legacy you leave behind will forever live in us.</p><p>You were more than a title; you were a blessing to my life.</p><p><b>Rest well, Dad.</b></p></article>
+<article class="tribute"><div class="from">From his son, Joshua Karuru</div><h4>My Pastor, my Dad… rest in peace</h4><p>I honestly don't know how to put this pain into words. It is hard to write this, harder to believe that you are gone, and even harder to accept that I will no longer see you, hear your voice or experience your presence among us.</p><p>How do you say goodbye to a father, a spiritual father, a mentor and someone whose love, guidance and presence have meant so much?</p><p>Thank you for loving me, praying for me, guiding us and standing with me. Thank you for the sacrifices, the lessons, the wisdom and the countless moments you gave me. There is so much I wish I could still tell you and so many conversations I wish we could have.</p><p>Your departure has left a space that words cannot fill but your teachings, your faith, your love and the legacy you leave behind will forever live in us.</p><p>You were more than a title; you were a blessing to my life.</p><p><b>Rest well, Dad.</b></p></article><article class="tribute"><div class="from">From his daughter, Lucy Wangechi</div><h4>Tribute to our Dad</h4><p>Dad, we vividly remember when we were young, how you would come home and wake us up to share what you had brought us. You used to bring us meat and chicken. Christmas was a special month for us. You would take us to town to buy Christmas clothes. You loved us so much that all our neighbours admired us. Every Saturday evening, you made sure each one of us had an offering for Sunday school.</p><p>You had great value for education. You always motivated us in our studies, and this has trickled down to your grandchildren and great-grandchildren. We cannot remember a day when we were chased away from school, because you made sure our school fees were paid. You also remained a firm disciplinarian, and we thank you for it.</p><p>Little did we know that God would use you as a great vessel to minister to many people. You used every opportunity to introduce Jesus to every person you met.</p><p>We will miss your morning and evening prayers, when you and Mama Joshua would start the day by praying for each one of us and our families. Your faith in God was unwavering. You did not see mountains in any issue. You trusted God in every situation, and you encouraged us to trust in Him too.</p><p>We rejoice, knowing, like Paul in 2 Timothy 4:7 to 8:</p><blockquote>“I have fought a good fight, I have finished my course, I have kept the faith: Henceforth there is laid up for me a crown of righteousness, which the Lord, the righteous judge, shall give me at that day: and not to me only, but unto all them also that love his appearing.” (KJV)</blockquote><p>We pray that your footsteps of faith in God, which are love, commitment and forgiveness, will be our guide and the guide of our generations to come.</p><p>I cannot forget the last day, when we took you to the hospital. You blessed us, holding each one of us by the hand, and you told us words of blessing. Thank you, Dad. We love you so much. May you rest in eternal peace.</p><p>We pray that we will have great reverence for God, just like you, Dad. May the Lord fulfil the desires you had for your family. Amen.</p></article>
 <article class="tribute"><div class="from">From his grandchildren</div><h4>To our Guka</h4><p>Guka, you were the head of our family and the one we all looked up to. You never let a visit pass without reminding us about God. You preached to us, prayed over us and urged each one of us to hold on to our faith.</p><p>You prayed for us by name, every single day. Many of us have walked through hard seasons knowing that Guka was praying for us, and that gave us strength.</p><p>You were someone we could always count on. You corrected us when we went wrong and guided us back to the right path, always with love. Your own life showed us what it means to work hard, to be honest and to serve God.</p><p>You often told us that you would live to see your great-grandchildren. God honoured that word. You held them in your arms and prayed for them too.</p><p>I, Roy, will always remember a dream you used to tell us about. In it, a lion attacked me, and you found strength from above to strike it down and drive it away. To you it was a picture of what God would do for your family. Through your faith and prayers, God would protect us from every attack, trial and danger. We hold on to that promise today.</p><p>We loved you, Guka, and we know you loved us. Thank you for every prayer, every word of counsel and every lesson. Rest well until we meet again.</p></article>
 <article class="tribute"><div class="from">From his great-grandchildren</div><h4>Tribute to Awa</h4><p>Hello everyone. My name is Kwame Mungai and I am 6 years old.</p><p>Awa was my great grandpa. He had many great grandchildren. We called him Awa.</p><p>I loved Awa because he was kind and he was a pastor.</p><p>Awa always prayed for us when we visited him.</p><p>Awa loved God very much. He told people about Jesus.</p><p>We are sad because we will not see Awa again here. But we know that he is with Jesus now, so we are happy for him.</p><p>Goodbye, Awa. We love you and will miss you.</p><p>Thank you.</p><p style="color:var(--muted);font-size:14px">Read by Kwame Mungai, aged 6</p></article>
 <div class="tribute"><div class="from">From Chrisco Church Komarock</div><p class="pending">Coming soon.</p></div>
@@ -438,10 +446,10 @@ footer .rip{font-family:var(--serif);font-size:26px;color:#fff;margin:0 0 6px}
 </div>
 
 <script>
-// Livestream: paste the link here on Friday and redeploy
-const LIVESTREAM_URL = "";
-if (LIVESTREAM_URL) { const b=document.getElementById('live-btn'); b.href=LIVESTREAM_URL; b.style.display='inline-block';
-  document.querySelector('#live p').innerHTML='<b>Watch the burial live.</b> Friday 18 Dec from 10:00am.'; }
+// Burial livestream: tap the poster to play
+(function(){ const p=document.getElementById('player'); if(!p) return;
+  function go(){ p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/t0BHf7nWu9A?autoplay=1" title="Burial service livestream" allow="autoplay; accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; p.onclick=null; }
+  p.addEventListener('click',go); p.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); })();
 
 document.getElementById('rec').addEventListener('toggle',function(){ if(this.open){ const v=this.querySelector('.vid'); if(!v.firstChild) v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/kEXKpZLZrX0" title="Memorial service recording" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>'; } });
 
